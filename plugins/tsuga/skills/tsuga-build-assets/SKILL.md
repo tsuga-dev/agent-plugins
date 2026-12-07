@@ -145,8 +145,9 @@ For teams, roles, membership, keys, tokens, retention and tag policies:
 
 ## Dashboards
 
-- Sketch the sections and widget types, one line per section (`Impact: 2 query-value`), and show
-  them before any write. Take the sections from the dashboard's job in
+- Sketch the tabs, if the topic needs them, and the sections and widget types, one line per
+  section (`Impact: 2 query-value`), and show them before any write. Take the sections from the
+  dashboard's job in
   `visualize/guides/how-to-design-a-dashboard` ("1. Write the dashboard brief"), not from a
   service-health template.
 - Find real metric and field names as `references/query/rules` ("Metrics", "Fields and filters")
