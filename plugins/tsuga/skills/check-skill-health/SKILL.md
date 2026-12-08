@@ -73,7 +73,7 @@ check-skill-health/
 
 - `0` — all checks PASS or WARN; no FAILs.
 - `1` — at least one FAIL.
-- `2` — script error (bad argument, missing file, etc.).
+- `2` — script error, such as a bad argument or a missing file.
 
 ## Extending
 
@@ -81,11 +81,11 @@ Each script is standalone and can be dropped into another skill's lint flow. Sha
 
 ## Related Skills / Next Steps
 
-- `build-incident-history` - regenerate incident-history archives before checking them.
-- `build-knowledge-company` - regenerate knowledge-company archives before checking them.
+- `build-incident-history` - regenerate incident-history archives before you check them.
+- `build-knowledge-company` - regenerate knowledge-company archives before you check them.
 - `tsuga-cli` - validate command syntax and resource names when a lint failure cites CLI shape.
 
 ## Limitations
 
-- Passing lint is not proof that a skill works under pressure; still review the workflow and run pressure scenarios.
-- Generated archives can contain company-specific context; summarize findings and avoid reproducing sensitive values.
+- Passing lint is not proof that a skill works under pressure. Still review the workflow and run pressure scenarios.
+- Generated archives can contain company-specific context. Summarize findings and avoid reproducing sensitive values.

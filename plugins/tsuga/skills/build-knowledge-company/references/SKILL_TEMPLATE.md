@@ -4,7 +4,7 @@ Short dispatcher. This file is what Claude / Codex load into context at run time
 
 ## Target length: 40–70 lines
 
-The description field in the frontmatter is the most load-bearing part — it determines whether the skill triggers on a given incident. Write it to include every service name an agent might search for, but keep it **under 1024 characters** — Codex's skill loader silently drops skills with longer descriptions.
+The description field in the frontmatter is the most load-bearing part — it determines whether the skill triggers on a given incident. Write it to include every service name an agent might search for, but keep it **under 1024 characters**. Codex's skill loader silently drops skills with longer descriptions.
 
 ## Template — copy verbatim, substitute `{company}` + `{service-name-list}`
 

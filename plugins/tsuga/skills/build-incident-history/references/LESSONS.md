@@ -1,12 +1,12 @@
 # LESSONS — the failure modes that ruin an incident archive
 
-Read before running the procedure, and re-read before each subagent batch. Each entry is a rule a subagent breaks unless told not to.
+Read this before you run the procedure, and re-read it before each subagent batch. Each entry is a rule a subagent breaks unless told not to.
 
 ## Command-shape mistakes
 
 Every command a subagent writes into `## Diagnostic path` must be runnable `tsuga` CLI.
 
-The translation table, the aggregation body rules and the forbidden-token grep live in **`${CLAUDE_PLUGIN_ROOT}/skills/build-knowledge-company/references/CLI_TRANSLATION.md`**. That is the contract; do not restate it here and do not let a subagent work without it. `check-skill-health`'s `scripts/check-forbidden-tokens.sh` enforces it mechanically.
+The translation table, the aggregation body rules and the forbidden-token grep live in **`${CLAUDE_PLUGIN_ROOT}/skills/build-knowledge-company/references/CLI_TRANSLATION.md`**. That is the contract. Do not restate it here and do not let a subagent work without it. `check-skill-health`'s `scripts/check-forbidden-tokens.sh` enforces it mechanically.
 
 ## Content mistakes
 
@@ -36,7 +36,7 @@ One service can carry two names in telemetry: the K8s-scraped workload name (`ap
 tsuga logs search --query "(context.service.name:app-order-ingest OR context.service.name:ingest) level:ERROR" --from=-1h --to now --max-results 100
 ```
 
-If the responder's original probe used one form and missed a subset because of it, say so in that probe's `Finding:` line — it is the most common source of "we could not see half the problem".
+If the responder's original probe used one form and missed a subset because of it, write that in that probe's `Finding:` line. It is the most common source of "we could not see half the problem".
 
 ### Engine roles are not first-party services
 
@@ -46,7 +46,7 @@ If the responder's original probe used one form and missed a subset because of i
 
 ### Subagent self-reports are not evidence
 
-"Fixed, 0 matches" means the subagent believes its own grep returned zero. Open 5–10 output files and check by eye:
+"Fixed, 0 matches" means the subagent believes its own grep returned zero. Open 5–10 output files and verify by eye:
 
 - Does the Diagnostic path read as plausible probes, or as generic boilerplate?
 - Do the cited monitor IDs and metric names exist? Run `tsuga monitors get <id>` on one at random.

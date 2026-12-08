@@ -2,7 +2,7 @@
 
 # RECOMMENDED_PROMPT — ready-to-paste prompt for bootstrapping incident-history
 
-Copy the block below verbatim into Claude (or Codex) when you're ready to bootstrap or refresh the `incident-history` skill. Substitute the `<…>` placeholders before pasting.
+Copy the block below verbatim into Claude (or Codex) when you're ready to bootstrap or refresh the `incident-history` skill. Substitute the `<…>` placeholders before you paste it.
 
 The prompt couples the **build** skill with the **health-check** skill — the agent runs the full procedure, then lints the output, reports both.
 
@@ -41,7 +41,7 @@ Return a concise summary:
 Hard rules for the whole flow:
 - Every `tsuga` command you emit must be real CLI. No MCP-tool pseudo-syntax (`search-logs`, `aggregate-timeseries`, `query=`, `from=-`, `limit=`). `${CLAUDE_PLUGIN_ROOT}/skills/build-knowledge-company/references/CLI_TRANSLATION.md` has the full translation contract.
 - No leakage of post-incident PR content (titles, bodies, diffs) into SUMMARY.md. Reference the PR number only. If your investigation runtime is evaluated under a time-bound cheat-prevention block, leaking fixes poisons future benchmarking.
-- Scrub PII before ingesting: customer API keys, user emails, session IDs must be redacted.
+- Scrub PII from the inputs before the build: customer API keys, user emails, session IDs must be redacted.
 - Do not delete anything outside `skills/incident-history/`. Do not touch any other skill.
 - If you hit a phase that seems impossible with the available inputs, STOP and ask rather than invent.
 ```
@@ -53,10 +53,10 @@ Hard rules for the whole flow:
 Local paths, in order of preference:
 
 1. **`inputs/incidents/`** at the repo root — a local directory you drop exports into. Not committed (add to `.gitignore`). Good for one-off bootstraps.
-2. **Mounted volume** if running inside the docker-compose flow — mount the raw dump at `/mnt/inputs/incidents/` and symlink to `./inputs/incidents/` before kicking off.
+2. **Mounted volume** if you run inside the docker-compose flow — mount the raw dump at `/mnt/inputs/incidents/` and symlink to `./inputs/incidents/` before you start.
 3. **Remote (S3 / Drive)** — sync down to `inputs/incidents/` first, don't try to stream during the build. Subagents expect a local filesystem.
 
-The expected per-incident layout (Slack JSON, github/, tsuga/commands.txt, etc.) is in `${CLAUDE_PLUGIN_ROOT}/skills/build-incident-history/references/INPUT_LAYOUT.md`. Don't improvise the shape.
+The expected per-incident layout (such as Slack JSON, github/ and tsuga/commands.txt) is in `${CLAUDE_PLUGIN_ROOT}/skills/build-incident-history/references/INPUT_LAYOUT.md`. Don't improvise the shape.
 
 ## Operator notes
 

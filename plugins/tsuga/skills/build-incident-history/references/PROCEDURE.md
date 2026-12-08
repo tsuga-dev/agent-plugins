@@ -1,10 +1,10 @@
 # PROCEDURE — phases for building incident-history
 
-Ordered. Each phase has a clear completion signal. Do not skip ahead; later phases assume earlier ones' invariants.
+Ordered. Each phase has a clear completion signal. Do not skip ahead. Later phases assume earlier ones' invariants.
 
 ## Phase 0 — sanity check the input
 
-Before touching the output tree. A subagent cannot produce a usable SUMMARY.md without `declared_at` and `last_iso`, so every incident folder needs a well-formed `metadata.json` (fields in `INPUT_LAYOUT.md`) or it is excluded from the run.
+Run this before you touch the output tree. A subagent cannot produce a usable SUMMARY.md without `declared_at` and `last_iso`, so every incident folder needs a well-formed `metadata.json` (fields in `INPUT_LAYOUT.md`) or it is excluded from the run.
 
 ```bash
 INPUTS=./inputs/incidents
@@ -15,7 +15,7 @@ for d in "$INPUTS"/INC-*/; do
 done
 ```
 
-**Expected:** no output. Anything listed is a loader-script bug — fix it before fanning out, rather than letting the subagent guess.
+**Expected:** no output. Anything listed is a loader-script bug. Fix it before you fan out, rather than letting the subagent guess.
 
 ## Phase 1 — prepare the output tree
 
@@ -30,7 +30,7 @@ If `$OUTPUT` already has folders from a previous run, decide: (a) incremental �
 
 For each incident, pre-digest the raw inputs into smaller per-incident helper files that the subagent can skim without re-reading 10 MB of raw Slack JSON. Prechewing the input is the single largest reduction in subagent context burn available here.
 
-Example helper script skeleton. Keep it outside this skill — it is ops-side glue — but keep it in version control, because a rebuild needs the same pre-digest to be reproducible.
+Example helper script skeleton. Keep it outside this skill, because it is ops-side glue. But keep it in version control, because a rebuild needs the same pre-digest to be reproducible.
 
 ```bash
 for inc in "$INPUTS"/INC-*/; do
@@ -54,19 +54,19 @@ done
 
 ## Phase 3 — fan out subagents
 
-**One subagent per incident, run in parallel.** Batch 10–20 at a time; each subagent has less to do than a service dossier, so wider waves are fine if the host tolerates them. Keep the batch size consistent with `SUBAGENT_PROMPT.md`.
+**One subagent per incident, run in parallel.** Batch 10–20 at a time. Each subagent has less to do than a service dossier, so wider waves are fine if the host tolerates them. Keep the batch size consistent with `SUBAGENT_PROMPT.md`.
 
 Each subagent gets:
 
 - `inc_id` (the directory name)
 - Raw-input path: `inputs/incidents/<inc_id>/`
-- Helper path: `/tmp/incident-extracts/<inc_id>/` (if Phase 2 was run)
+- Helper path: `/tmp/incident-extracts/<inc_id>/` (if you ran Phase 2)
 - Output path: `skills/incident-history/references/incidents/<inc_id>/SUMMARY.md`
 - Canonical template: `${CLAUDE_PLUGIN_ROOT}/skills/build-incident-history/references/SUMMARY_TEMPLATE.md`
 - The lessons doc: `${CLAUDE_PLUGIN_ROOT}/skills/build-incident-history/references/LESSONS.md`
 - The verification doc: `${CLAUDE_PLUGIN_ROOT}/skills/build-incident-history/references/VERIFICATION.md`
 
-The subagent's contract is in `SUBAGENT_PROMPT.md` — do not retype it; copy verbatim and substitute the `{inc_id}` and `{company}` placeholders.
+The subagent's contract is in `SUBAGENT_PROMPT.md`. Do not retype it. Copy it verbatim and substitute the `{inc_id}` and `{company}` placeholders.
 
 ## Phase 4 — write `metadata.json` + `_inventory.csv`
 

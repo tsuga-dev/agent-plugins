@@ -2,9 +2,9 @@
 
 # RECOMMENDED_PROMPT — ready-to-paste prompt for bootstrapping knowledge-company
 
-Copy the block below verbatim into Claude (or Codex) when you're ready to bootstrap or refresh the `knowledge-company` skill. Substitute the `<…>` placeholders before pasting.
+Copy the block below verbatim into Claude (or Codex) when you're ready to bootstrap or refresh the `knowledge-company` skill. Substitute the `<…>` placeholders before you paste it.
 
-**Important:** `incident-history` must be built first. `knowledge-company`'s service dossiers cross-link to prior incidents, and the service-scoring step in Phase 3 uses incident references as one of the ranking signals.
+**Important:** build `incident-history` first. `knowledge-company`'s service dossiers cross-link to prior incidents, and the service-scoring step in Phase 3 uses incident references as one of the ranking signals.
 
 ---
 
@@ -17,13 +17,13 @@ Repo root: <absolute path to your investigation-agent checkout, e.g. /Users/me/p
 Codebase checkouts: <absolute dir holding the company's main code repos locally, e.g. /Users/me/projects/my-investigation-agent/repos or /Users/me/dev/acme-co>
   Expected children: one subdir per backing repo, e.g. typescript/, rust/, python/, infra-as-code/
 Optional raw docs: <absolute path to architecture / team charters / runbooks, e.g. /Users/me/projects/my-investigation-agent/inputs/raw-docs>
-Tsuga CLI: must be authenticated (run `tsuga auth whoami` to confirm — it calls the API; `tsuga auth status` and `tsuga config` only read local state).
+Tsuga CLI: must be authenticated (run `tsuga auth whoami` to verify — it calls the API; `tsuga auth status` and `tsuga config` only read local state).
 Tsuga MCP tools: must be available to your subagents for live discovery + live probes.
 
 Preconditions — verify before touching anything:
 1. `skills/incident-history/` is already built and non-empty (≥1 INC-* folder with SUMMARY.md). If not, run `$build-incident-history` first — see its RECOMMENDED_PROMPT.md. `knowledge-company` cross-links to incidents; don't fake that dependency.
 2. `tsuga teams list`, `tsuga monitors list`, `tsuga dashboards list` all return non-empty results. If any are empty, fix CLI auth.
-   `tsuga services list` must return non-empty results too. If it alone is empty, the account is missing span metrics, not auth: stop and point the user at `tsuga docs get data-collection/guides/how-to-generate-span-metrics`.
+   `tsuga services list` must return non-empty results too. If it alone is empty, the account is missing span metrics, not auth: stop and print `tsuga docs get data-collection/guides/how-to-generate-span-metrics` for the user.
 3. `tsuga aggregation scalar -f <q>` works end-to-end. Test with a trivial count query before fanning out.
 
 Phase 1 — build:
@@ -65,8 +65,8 @@ Hard rules for the whole flow:
 
 Live-probe inputs come from the Tsuga CLI directly — no file drops needed for the core flow. The optional inputs are:
 
-1. **Codebase checkouts.** Ideally have local clones of the relevant GitHub repos so subagents can grep code paths when filling in Upstream/downstream + Log-shape sections. Path: any absolute dir, passed in the prompt. A worked layout is a single parent directory with one subdir per backing-language repo (e.g. `typescript/`, `rust/`, `python/`, `infra-as-code/`).
-2. **`inputs/raw-docs/`** at the repo root — architecture notes, team charters, runbooks. Only if the top-level COMPANY_GENERAL_KNOWLEDGE.md can't be written from `tsuga teams list` + ambient knowledge alone. Not committed; add to `.gitignore`.
+1. **Codebase checkouts.** Ideally have local clones of the relevant GitHub repos so subagents can grep code paths when they fill in Upstream/downstream + Log-shape sections. Path: any absolute dir, passed in the prompt. A worked layout is a single parent directory with one subdir per backing-language repo (such as `typescript/`, `rust/`, `python/`, `infra-as-code/`).
+2. **`inputs/raw-docs/`** at the repo root — architecture notes, team charters, runbooks. Only if the top-level COMPANY_GENERAL_KNOWLEDGE.md can't be written from `tsuga teams list` + ambient knowledge alone. Not committed. Add it to `.gitignore`.
 3. **`inputs/codebase-repos.json`** — authoritative repo → team mapping, if you want to override what the `context.team` telemetry tag infers. Shape is documented in `references/INPUT_LAYOUT.md`.
 
 If none of 2–3 exist, the skill still builds — Phase 5 synthesizes the top-level docs from live discovery. The result is thinner but correct.
@@ -74,6 +74,6 @@ If none of 2–3 exist, the skill still builds — Phase 5 synthesizes the top-l
 ## Operator notes
 
 - **First bootstrap** with ~30 services in parallel takes 60–90 minutes. The long pole is individual subagent latency, not aggregate compute.
-- **Refresh** — if only a few services changed, pass a filtered `/tmp/services-to-dossier.txt` (e.g., `grep '^web-' /tmp/services-to-dossier.txt > /tmp/to-rebuild.txt`) to regenerate only those.
+- **Refresh** — if only a few services changed, pass a filtered `/tmp/services-to-dossier.txt` (for example, `grep '^web-' /tmp/services-to-dossier.txt > /tmp/to-rebuild.txt`) to regenerate only those.
 - **After a CLI rename** — the `--audit-commands` pass flags the drift in dossier command shape, but it never runs a command, so back it with `VERIFICATION.md §"Gate A"`. Fix `CLI_TRANSLATION.md` first, then regenerate every service.
 - **Rate limits** — subagent batches of 8–12 is the sweet spot for the MCP tier. Narrower wastes wall-clock; wider risks 429s.

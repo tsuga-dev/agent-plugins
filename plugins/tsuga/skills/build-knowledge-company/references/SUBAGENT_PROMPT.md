@@ -50,7 +50,7 @@ tsuga metrics list --search "{svc-prefix}"
 tsuga services list --search-query "{svc}" | jq '.data[] | select(.serviceName == "{svc}")'
 ```
 
-Do not skip these. The Golden signals, Log shape, and Metric-namespace sections all depend on the live output. If a live probe returns empty, **say so in the Confidence note** — do not invent replacement content.
+Do not skip these. The Golden signals, Log shape, and Metric-namespace sections all depend on the live output. If a live probe returns empty, **write that in the Confidence note** — do not invent replacement content.
 
 **Required output structure** (canonical section list from SERVICE_KNOWLEDGE_TEMPLATE.md):
 
@@ -91,25 +91,25 @@ for h in "## Quick context" "## Ready-to-run" "## Golden signals" "## Log shape"
 done
 ```
 
-Every grep must return zero hits and every heading check must stay silent. Fix and re-check before declaring done.
+Every grep must return zero hits and every heading check must stay silent. Fix and verify again before declaring done.
 
 **Additionally, execute one command from your own output** to prove it runs:
 
 ```bash
-# Pick any bash block from Ready-to-run, run it. Confirm it parses and returns a valid response (empty is fine).
+# Pick any bash block from Ready-to-run, run it. Verify it parses and returns a valid response (empty is fine).
 ```
 
 **Return** a 3–5 sentence summary covering:
 - Line count + byte count of the output file.
 - How many monitors cited (by ID) + how many incidents cited (by INC-id).
 - Any surprises or live-data/task-brief discrepancies you documented in the Confidence note.
-- Confirmation that the verification greps all returned zero hits.
+- Evidence that the verification greps all returned zero hits.
 ```
 
 ## Notes for the orchestrator
 
 - **Batch size:** 8–12 subagents in parallel. Wider risks MCP rate limits; narrower wastes wall-clock.
-- **`{N}`:** substitute with the actual count from `/tmp/services-to-dossier.txt` — subagents reading "one of ~30" calibrate differently than "one of ~100".
+- **`{N}`:** substitute with the actual count from `/tmp/services-to-dossier.txt`. Subagents reading "one of ~30" calibrate differently than "one of ~100".
 - **`{svc-prefix}`:** the prefix you expect the service's metrics to use (`intake_`, `web_backend_`, `bridge_`). If the service has no metric namespace, omit that probe from the prompt.
 - **Failure handling:** if a subagent returns claiming "fixed, 0 matches" but a sampled `tsuga` command doesn't run, the template has a fleet-wide bug. Do NOT hand-patch the output. Fix the template (likely `SERVICE_KNOWLEDGE_TEMPLATE.md` or `LESSONS.md`) and regenerate the affected batch.
 - **Progress tracking:** one todo entry per wave. Mark a wave complete only after `VERIFICATION.md §"Gate A"` passes for 5 random members of it.

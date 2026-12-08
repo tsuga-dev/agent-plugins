@@ -43,7 +43,7 @@ inputs/incidents/
 ```
 
 - `declared_at` is the incident-start ISO timestamp. An `entrypoint.sh` (or equivalent SNAPSHOT_AT loader) uses this to filter future incidents from the archive (cutoff = `declared_at - 20 min`).
-- `last_iso` is the incident-resolution timestamp - `SUMMARY_TEMPLATE.md` renders it as "Resolved at" and the Timeline ends there. Take it from the last message only when that message *is* the resolution; if the thread carries post-resolution follow-up, set the resolution time instead. Used for the same filter.
+- `last_iso` is the incident-resolution timestamp - `SUMMARY_TEMPLATE.md` renders it as "Resolved at" and the Timeline ends there. Take it from the last message only when that message *is* the resolution. If the thread carries post-resolution follow-up, set the resolution time instead. Used for the same filter.
 - `affected_services` must use the telemetry `context.service.name` values, not casual English ("the ingest service"). These feed the cross-reference with `knowledge-company` service dossiers.
 - `severity` is the incident-tracker severity (P1/P2/P3/...). Optional but informative.
 - `resolution_pr` is optional but makes the "after-the-fact cheat check" in a time-bound investigation-runtime constraint easier.
@@ -62,15 +62,15 @@ inputs/incidents/
 
 ## Minimum viable input
 
-If all you have is `metadata.json` + a Slack thread + a few `tsuga` commands the responder remembered, **that is enough** to produce a useful SUMMARY.md. The other sources enrich; they are not gating. The Diagnostic path is the only section where low-quality input seriously hurts downstream value, so prioritize the `tsuga/commands.txt` file — it should be a faithful, chronological list of the real commands run, not a reconstruction.
+If all you have is `metadata.json` + a Slack thread + a few `tsuga` commands the responder remembered, **that is enough** to produce a useful SUMMARY.md. The other sources enrich; they are not gating. The Diagnostic path is the only section where low-quality input seriously hurts downstream value, so prioritize the `tsuga/commands.txt` file. It should be a faithful, chronological list of the real commands run, not a reconstruction.
 
 ## What NOT to put in `inputs/incidents/`
 
-- Raw customer data (PII, credentials, API keys). Scrub before ingesting — once it lands in the archive it's hard to pull back.
+- Raw customer data (PII, credentials, API keys). Scrub it before you add it to `inputs/`. Once it lands in the archive it's hard to pull back.
 - Post-incident PRs whose merge date is ≥ `declared_at` with rich context. `LESSONS.md` ("Post-incident PR content") says why.
 - Multi-incident Slack threads. A subagent handed a merged thread produces a SUMMARY.md that conflates two root causes. Split them manually — one folder per incident.
 
-### Pre-ingest scrub
+### Scrub before adding inputs
 
 Not exhaustive, but it catches the obvious cases. Add project-specific patterns.
 

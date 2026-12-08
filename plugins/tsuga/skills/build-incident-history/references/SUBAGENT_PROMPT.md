@@ -22,7 +22,7 @@ Write a SUMMARY.md for {company} incident `{inc_id}`. This is one of many per-in
 
 **Procedure:**
 
-1. Read `metadata.json` first — confirms `incident_id`, `declared_at`, `last_iso`, `title`, `severity`, `affected_services`, `affected_team`.
+1. Read `metadata.json` first — it holds `incident_id`, `declared_at`, `last_iso`, `title`, `severity`, `affected_services`, `affected_team`.
 2. Skim the pre-digested helpers (if present) or the raw Slack thread to reconstruct the Timeline.
 3. Extract the Diagnostic path from `tsuga/commands.txt` — this is the responder's actual command sequence. Translate every entry into real `tsuga` CLI using the table in CLI_TRANSLATION.md. Apply it to every probe, not just the ones that look wrong.
 4. Write the SUMMARY.md in the canonical section order, following SUMMARY_TEMPLATE.md.
@@ -67,6 +67,6 @@ The checker must print `PASS`, and nothing else in the block may print anything.
 ## Notes for the orchestrator
 
 - **Batch size:** 10–20 in parallel. Incidents are smaller tasks than service dossiers; wider batches fit.
-- **`{company}`:** substitute with the company name (e.g., "Tsuga"). Used in the Incident-at-a-glance framing.
+- **`{company}`:** substitute with the company name (for example, "Tsuga"). Used in the Incident-at-a-glance framing.
 - **Progress tracking:** for batches in the 100+ range, use TodoWrite entries per wave of 20. Mark each wave complete only after the 5-random-file gate in `VERIFICATION.md` passes for that wave — not the moment the subagent returns "done".
 - **Failures:** a subagent claiming success on a low-quality input (empty `tsuga/commands.txt`, no slack thread) must have produced a SUMMARY.md with explicit low-confidence notes — not fabricated content. Spot-check for this.

@@ -2,7 +2,7 @@
 
 # RULES — why each automated check exists, and how to fix a violation
 
-One entry per script. If a check fails, read the corresponding entry and fix the root cause — do not suppress the check.
+One entry per script. If a check fails, read the corresponding entry and fix the root cause. Do not suppress the check.
 
 ## Contents
 
@@ -24,7 +24,7 @@ One entry per script. If a check fails, read the corresponding entry and fix the
 - Missing frontmatter → add `---` delimiters at top of SKILL.md with `name:` and `description:` fields.
 - Description > 1024 characters → the loader drops the whole skill and nothing reports it, so the skill goes silently missing rather than firing badly. This is the one length bound with a hard external consumer: `packages/documentation/scripts/public-plugin-tree.test.ts` fails the build on it. Cut the description, do not reword it longer.
 - Description < 30 words → too thin to carry triggers. Add 3–5 concrete trigger phrases (service names, error patterns, tool mentions). Target 50–120 words.
-- Description > 200 words → dumping procedure into the metadata. Move the how-to into the body; keep the description to _what_ and _when_.
+- Description > 200 words → dumping procedure into the metadata. Move the how-to into the body. Keep the description to _what_ and _when_.
 - Description 30–50 or 120–200 words (WARN) → usable but tighten if trivial.
 
 A 120-word description sits around 900 characters, so the word bound normally binds first; the character check catches the description that packs long identifiers or paths into few words.
@@ -51,7 +51,7 @@ A 120-word description sits around 900 characters, so the word bound normally bi
 
 **Checks:** 5 patterns that have bitten us before.
 
-1. **MCP-tool verb prefixes** (`search-logs`, `aggregate-timeseries`, etc.) — these are not runnable `tsuga` CLI commands. Subagents with access to MCP tools write them naturally.
+1. **MCP-tool verb prefixes** (such as `search-logs` and `aggregate-timeseries`) — these are not runnable `tsuga` CLI commands. Subagents with access to MCP tools write them naturally.
 2. **MCP-tool argument shape** written as bare tokens (`query=`, `from=-`, `to=now`, `limit=`, …) — same problem. The real CLI uses `--query`, `--from`, `--to`, `--max-results`. Only the bare form is forbidden: the flag form `--from=-1h` is required, because a bare `-1h` lexes into the short options `-1` and `-h`.
 3. **Singular resource verbs** (`tsuga monitor get` instead of `tsuga monitors get`). Every resource group in the CLI is plural, so a singular group is wrong whatever the CLI adds next.
 4. **Command groups that do not exist** — `tsuga spans search`, `tsuga trace get`, `tsuga alerts list`. The telemetry groups are `logs`, `traces`, `metrics` and `rum`, plus `aggregation`. Matched only in command position (line start, or opening an inline code span) so prose that names a trace or a metric is left alone.
@@ -95,7 +95,7 @@ A 120-word description sits around 900 characters, so the word bound normally bi
 
 **Checks:** picks up to N SERVICE_KNOWLEDGE.md files, extracts the first `tsuga` command from each, and verifies that each command is a single read-only `tsuga` command with no shell metacharacters.
 
-**Why:** all the other checks are structural — they confirm the file *looks* right. This check catches generated dossiers that would ask an agent to run mutating commands, shell pipelines, redirects, or copied MCP pseudo-syntax.
+**Why:** all the other checks are structural — they verify the file *looks* right. This check catches generated dossiers that would ask an agent to run mutating commands, shell pipelines, redirects, or copied MCP pseudo-syntax.
 
 **Why opt-in:** samples generated service dossiers and can fail archives that otherwise pass structural checks. Enable it with `lint-all.sh --audit-commands`. It does not touch prod, require auth, or spend query quota — the check reads command text and judges its shape, it never runs a command.
 
@@ -106,8 +106,8 @@ A 120-word description sits around 900 characters, so the word bound normally bi
 
 ## When a WARN is acceptable
 
-Warnings are informational. They may be fine in context:
-- Description 120–200 words: OK if the skill genuinely needs extra trigger vocabulary (e.g., `knowledge-company` listing 10+ service names).
+Warnings are informational. They can be fine in context:
+- Description 120–200 words: OK if the skill genuinely needs extra trigger vocabulary (for example, `knowledge-company` listing 10+ service names).
 - SKILL.md body 400–500 lines: OK if the body is mostly layout + reference links and trimming would hurt clarity.
 - Nested references dirs (outside the knowledge-company and incident-history exemptions): fine only when the nesting mirrors a generated data structure whose paths an agent can derive. Prose under a nested path is unreachable, not merely untidy.
 - A long reference page with no TOC: fine only when the page is a single list with no internal sections to skip to.

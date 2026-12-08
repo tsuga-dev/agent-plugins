@@ -40,7 +40,7 @@ tsuga monitors list   | jq '.data | length'              # > 0
 tsuga dashboards list | jq '.data | length'              # > 0
 tsuga log-routes list | jq '.data | length'              # > 0
 
-# Aggregation body path — exercise once to confirm the heredoc shape works
+# Aggregation body path — exercise once to verify the heredoc shape works
 TO=$(date -u +%s)000; FROM=$((TO - 300000))            # 5 minutes; portable on BSD and GNU
 cat > /tmp/q.json <<JSON
 {"timeRange":{"from":$FROM,"to":$TO},"dataSource":"logs","queries":[{"aggregate":{"type":"count"},"filter":"*"}]}
@@ -49,12 +49,12 @@ tsuga aggregation scalar -f /tmp/q.json          # returns {"data":{"results":[{
 ```
 
 All five lists non-empty plus a scalar aggregation returning a number = **go**. Anything else, fix
-auth before continuing: the procedure burns hours of subagent work if credentials drop mid-fanout.
+auth before you continue: the procedure burns hours of subagent work if credentials drop mid-fanout.
 The exception is `services list` empty while the other lists return rows: the account is missing
-span metrics. Stop and point the user at
-`tsuga docs get data-collection/guides/how-to-generate-span-metrics`; Phase 3 cannot score
+span metrics. Stop and print
+`tsuga docs get data-collection/guides/how-to-generate-span-metrics` for the user. Phase 3 cannot score
 services without them.
-On a multi-cluster account, pin `--cluster <id>` on every call or set a default — otherwise a
+On a multi-cluster account, pin `--cluster <id>` on every call or set a default. Otherwise, a
 phase can read a different cluster than the one you scored.
 
 ## Phase 1 — discover the team taxonomy (live)
@@ -69,8 +69,8 @@ jq '.data | length as $n | "discovered \($n) teams"' /tmp/teams-raw.json
 jq -r '.data[] | [.id, .name, .visibility // "private"] | @tsv' /tmp/teams-raw.json > /tmp/team-index.tsv
 ```
 
-Not every team needs a TEAM_KNOWLEDGE.md — user-only teams (design, advisors) and bystanders with
-zero services can be skipped. Score each one, caching the fleet dumps so the loop does not re-fetch
+Not every team needs a TEAM_KNOWLEDGE.md. You can skip user-only teams (design, advisors) and
+bystanders with zero services. Score each one, caching the fleet dumps so the loop does not re-fetch
 them per team:
 
 ```bash
@@ -125,13 +125,13 @@ jq '.[:50]' /tmp/svc-volume-7d.json
 read it as the set of names the cluster knows, not as what is emitting right now — see
 `LESSONS.md §15`.
 
-Spot-check the top 20 service names against what you expect. A service you know is critical but
+Verify the top 20 service names against what you expect. A service you know is critical but
 that does not appear is probably emitting under a second `context.service.name`
 (`LESSONS.md §9`).
 
 ## Phase 3 — score and pick services to dossier
 
-You do not write a dossier for every row in `tsuga services list`; most large deployments carry
+You do not write a dossier for every row in `tsuga services list`. Most large deployments carry
 hundreds of ecosystem services (kube-proxy, cert-manager) that belong to nobody's product team. You
 write one for the union of:
 
@@ -175,7 +175,7 @@ comm -23 /tmp/services-to-dossier.txt /tmp/all-services.txt
 **Expected:** 40–60. Criterion 1 alone contributes 40, so the union only grows from there; past
 ~60, platform infrastructure is leaking in and wants an exclusion list.
 
-Resolve the `comm` output by hand before fanning out — this is the step that stops one service
+Resolve the `comm` output by hand before you fan out. This is the step that stops one service
 getting two dossiers. A candidate that is a second telemetry name for a catalog service
 (`LESSONS.md §9`) merges into that service's entry; a genuine engine role (`LESSONS.md §8`) or a
 high-volume emitter with no catalog row stays on its own; the rest are infrastructure bystanders
@@ -233,7 +233,7 @@ Narrative: what the company is, its architecture, its codebases, its team roster
 `inputs/raw-docs/company-architecture.md` and `inputs/raw-docs/team-charters/*.md` when present,
 otherwise synthesized from `tsuga teams list`, `inputs/codebase-repos.json`, and onboarding docs.
 
-The orchestrator writes this, not a subagent — it is narrative and short (~150 lines).
+The orchestrator writes this, not a subagent. It is narrative and short (~150 lines).
 
 ### `COMPANY_TELEMETRY_KNOWLEDGE.md`
 
@@ -285,7 +285,7 @@ Prompt template: `SUBAGENT_PROMPT.md`, copied verbatim with the placeholders sub
 ## Phase 8 — verification
 
 Run `VERIFICATION.md` end to end: the `check-skill-health` linter for structure and forbidden
-tokens, then Gates A–D by hand. A failure means a template bug, not a file bug — fix the root and
+tokens, then Gates A–D by hand. A failure means a template bug, not a file bug. Fix the root and
 regenerate the affected services.
 
 ## Phase 9 — cross-link and commit
@@ -297,6 +297,6 @@ Gate C in `VERIFICATION.md` checks the cross-links. Two more to eyeball:
   shape"` either has a dossier or is deliberately without one.
 
 Commit in three chunks: top-level docs plus `SKILL.md`; every `TEAM_KNOWLEDGE.md`; every
-`SERVICE_KNOWLEDGE.md`. Do not push before a human has read 5 random dossiers cover-to-cover —
-subagent output goes "plausible but vacuous" when inputs are thin, and that is the one defect no
+`SERVICE_KNOWLEDGE.md`. Do not push before a human has read 5 random dossiers cover-to-cover.
+Subagent output goes "plausible but vacuous" when inputs are thin, and that is the one defect no
 gate detects.

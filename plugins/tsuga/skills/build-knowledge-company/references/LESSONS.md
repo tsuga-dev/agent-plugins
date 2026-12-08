@@ -2,7 +2,7 @@
 
 # LESSONS — the failure modes this procedure has to design around
 
-Read before starting, re-read before each subagent batch. Command shape lives in
+Read this before you start, and re-read it before each subagent batch. Command shape lives in
 `CLI_TRANSLATION.md` and is not repeated here.
 
 - [Subagent output](#subagent-output) — §1–5: self-reports, empty inputs, headings, brief vs live data
@@ -16,7 +16,7 @@ Read before starting, re-read before each subagent batch. Command shape lives in
 ### 1. A "fixed, 0 matches" self-report is not evidence
 
 It means the subagent believes its own grep returned zero. Sample 5–10 output files by eye and
-check independently:
+verify independently:
 
 - Do the Golden signals cite metric names that resolve via `tsuga metrics get <name>`?
 - Do the Monitor reproductions use IDs that resolve via `tsuga monitors get <id>`?
@@ -72,7 +72,7 @@ team.
 `indexer`, `searcher`, `metastore` and similar names come from an embedded search/storage engine.
 They surface as `context.service.name:<role>` with a `tech` tag naming the engine, often scraped
 by a sidecar from the engine's pods. When scoring surfaces them, state the role/service
-distinction up front — readers conflate them otherwise.
+distinction up front. Readers conflate them otherwise.
 
 ### 9. One service, two telemetry names
 
@@ -86,7 +86,7 @@ half the events. Every probe for such a service uses the OR idiom:
 
 ### 10. `context.app:python` spans services
 
-Several Python services share it. A filter carrying only `context.app` matches all of them; always
+Several Python services share it. A filter carrying only `context.app` matches all of them. Always
 narrow with `context.service.name`.
 
 ## Content
@@ -112,7 +112,7 @@ it. A single generic paragraph tells the next reader nothing.
 
 `event-relay`'s P1 monitor filtering on `filename:src/api/v1/log.rs` while live ERRORs emit from
 `src/api/v2/log.rs` is the shape: the monitor is green and silent on the real failure path. Run
-each monitor's filter live while writing the Monitor reproduction section; if it has been empty
+each monitor's filter live while you write the Monitor reproduction section. If it has been empty
 for days, that belongs in Caveats.
 
 ### 15. `tsuga metrics list` is a catalog, not a window
@@ -141,7 +141,7 @@ does not. Regenerating a batch is cheaper than hand-patching it.
 
 ### 18. The commit is not the end state
 
-Before pushing, a human reads 5 random dossiers cover-to-cover and confirms they cohere. Subagent
+Before you push, a human reads 5 random dossiers cover-to-cover and verifies they cohere. Subagent
 output is "valid-looking but vacuous" when inputs are thin, and no automated gate detects that.
 
 ### 19. Fix the template, never the output

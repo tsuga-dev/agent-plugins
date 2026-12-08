@@ -9,7 +9,7 @@ The highest-leverage file in the entire skill. Every section has rules; follow t
 
 ## Target length: 180–350 lines
 
-Under 180: the service probably doesn't merit its own dossier (fold into TEAM_KNOWLEDGE.md instead). Over 350: you are duplicating from the top-level docs or padding the Confidence note — trim.
+Under 180: the service probably doesn't merit its own dossier (fold into TEAM_KNOWLEDGE.md instead). Over 350: you are duplicating from the top-level docs or padding the Confidence note. Trim.
 
 ## Canonical section list (do not rename, do not reorder)
 
@@ -110,7 +110,7 @@ Traffic / errors / latency / saturation. Each signal names a **specific metric o
 | Latency | p95 of `{metric}` | <{ms}ms | >{ms}ms | `{monitor_id}` |
 | Saturation | `{queue_depth_or_pool_metric}` | <{N} | >{N} | `{monitor_id}` |
 
-If any signal has no live-metric backing (i.e., `tsuga metrics list --search <prefix>` finds no metric for it), say so explicitly: "No emitted metric for this signal; derive by log count." Don't invent a metric name.
+If any signal has no live-metric backing (i.e., `tsuga metrics list --search <prefix>` finds no metric for it), write explicitly: "No emitted metric for this signal; derive by log count." Don't invent a metric name.
 
 ## Log shape
 
@@ -133,7 +133,7 @@ Dashboards that actually help during an incident for this service. Include ID + 
 - **{Dashboard name}** (`{dashboard_id}`, `managed-by=Pulumi oncall=true`, {N} graphs) — when to open it.
 - `{Dashboard name}` ({N}, `{tags}`) — secondary.
 
-If there's no dashboard scoped to this service, say so: "No service-scoped dashboard; use **{generic cluster board}** with `context.service.name:{service_name}` filter." Don't invent IDs.
+If there's no dashboard scoped to this service, write: "No service-scoped dashboard; use **{generic cluster board}** with `context.service.name:{service_name}` filter." Don't invent IDs.
 
 ## Upstream / downstream
 
@@ -183,7 +183,7 @@ What's grounded in live evidence, what's inferred, and what the reader should re
 - **High confidence:** {monitor IDs, metric names, log patterns — anything pulled from authoritative sources and cross-validated}.
 - **Medium confidence:** {things pulled from docs or team dossier but not re-probed live; dashboard counts from an aggregate that may have paginated}.
 - **Low confidence / inferred:** {things the agent guessed, e.g., "probably uses Redis because the image name suggests it" — mark these clearly}.
-- **What to refresh:** "`tsuga metrics list` is a catalog, not a window: a name absent from a `--search` or `--all` result has not reported for weeks, if ever (absence from an unsearched first page proves nothing), but a name present proves nothing about the period — confirm a metric is live with an `aggregation scalar` count over the window you care about."
+- **What to refresh:** "`tsuga metrics list` is a catalog, not a window: a name absent from a `--search` or `--all` result has not reported for weeks, if ever (absence from an unsearched first page proves nothing), but a name present proves nothing about the period — verify a metric is live with an `aggregation scalar` count over the window you care about."
 - **Source material quality:** flag here if `monitors.json`/`dashboards.json`/`incident-files.txt` inputs were empty at collect time.
 
 This section is load-bearing. It's what tells a future investigator which claims in the dossier to trust and which to re-verify.
@@ -199,21 +199,21 @@ This section is load-bearing. It's what tells a future investigator which claims
 
 ### On commands
 
-4. **Every bash block must be real `tsuga` CLI.** The `CLI_TRANSLATION.md` contract is non-negotiable. After writing, run the forbidden-token grep from that contract. Zero hits required.
+4. **Every bash block must be real `tsuga` CLI.** The `CLI_TRANSLATION.md` contract is non-negotiable. After you write it, run the forbidden-token grep from that contract. Zero hits required.
 5. **Include the `FROM=$(date ...)` helper once per file** the first time an aggregation needs it.
 
 ### On content
 
-6. **Every metric name must be real.** Before writing a metric in Golden signals, confirm it with `tsuga metrics get <name>`. If that returns not found, say so in Confidence (low emission? renamed?) rather than writing a plausible-looking name.
-7. **Every monitor ID must be real.** If the subagent's input `monitors.json` is empty, don't invent IDs — write "None owned directly; see §Incident shapes for shared monitors."
-8. **Live probe at least once.** Run `tsuga logs search --query "context.service.name:{service}" --from=-24h --max-results 50` before writing Log shape, widening to `-48h`, then `-72h`, only if it returns nothing. The patterns must come from real output.
+6. **Every metric name must be real.** Before you write a metric in Golden signals, verify it with `tsuga metrics get <name>`. If that returns not found, write that in Confidence (low emission? renamed?) rather than writing a plausible-looking name.
+7. **Every monitor ID must be real.** If the subagent's input `monitors.json` is empty, don't invent IDs. Write "None owned directly; see §Incident shapes for shared monitors."
+8. **Live probe at least once.** Run `tsuga logs search --query "context.service.name:{service}" --from=-24h --max-results 50` before you write Log shape, widening to `-48h`, then `-72h`, only if it returns nothing. The patterns must come from real output.
 9. **Cite incident SUMMARY paths explicitly.** `skills/incident-history/references/incidents/INC-xxxx/SUMMARY.md` — the full relative path. Don't just say "INC-xxxx".
 
 ### On framing
 
 10. **Live data beats task brief.** If the brief says "service X is the foo write-path" and live logs show it's actually a bar reconciler, trust the logs, reframe, and document the discrepancy in Quick context + Confidence.
 11. **No invented acronyms.** No "RTFM checklist", no "PRoBE analysis". Use the terms established in the templates and in `LESSONS.md`.
-12. **Confidence note must be honest.** If the subagent's inputs are thin or its live probes returned empty, the Confidence note should say so clearly. A fabricated dossier is worse than one with an honest "low confidence" note.
+12. **Confidence note must be honest.** If the subagent's inputs are thin or its live probes returned empty, the Confidence note should record that clearly. A fabricated dossier is worse than one with an honest "low confidence" note.
 
 ### On length
 

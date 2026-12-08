@@ -1,6 +1,6 @@
 # CHECKLIST — human review rubric (the rules a script can't enforce)
 
-The `scripts/` in this skill catch every mechanical violation. Before shipping a skill, also walk through this checklist by eye. Each item is a judgment call — no script can substitute.
+The `scripts/` in this skill catch every mechanical violation. Before you ship a skill, also walk through this checklist by eye. Each item is a judgment call — no script can substitute.
 
 ## Trigger quality
 
@@ -14,7 +14,7 @@ The `scripts/` in this skill catch every mechanical violation. Before shipping a
 
 - [ ] Does this skill do one job with one output shape?
 - [ ] Is anything here that would be easier to factor out into a sibling skill?
-- [ ] If the skill is large, is it because the domain requires it (e.g., per-service dossiers), or because it's sprawling?
+- [ ] If the skill is large, is it because the domain requires it (such as per-service dossiers), or because it's sprawling?
 
 **Failure pattern:** one skill covering "investigation + knowledge + cli driving + history". Split into four.
 
@@ -69,7 +69,7 @@ The `scripts/` in this skill catch every mechanical violation. Before shipping a
 
 ## Cross-skill hygiene
 
-- [ ] Does this skill link its boundary with sibling skills (`$tsuga-investigate`, `$incident-history`, etc.)?
+- [ ] Does this skill link its boundary with sibling skills (such as `$tsuga-investigate` and `$incident-history`)?
 - [ ] Does it duplicate content from sibling skills? Replace with pointer.
 - [ ] Are the paths in cross-references correct? Only knowledge-company skills get their refs script-checked, so for anything else this is the one place a broken path is caught - alongside the *semantic* appropriateness of the pointer.
 

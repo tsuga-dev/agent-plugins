@@ -4,7 +4,7 @@ One per operationally-meaningful team. ~60–120 lines each. Narrative and scann
 
 ## Target length: 60–120 lines
 
-If the team has 1–3 services (e.g., `data` team or `web` team), 60–80 lines is plenty. If the team is sprawling (e.g., `infra` with 100+ services), 120 lines is the cap — condense via a "top 5 by volume" treatment.
+If the team has 1–3 services (such as the `data` or `web` team), 60–80 lines is plenty. If the team is sprawling (such as `infra` with 100+ services), 120 lines is the cap. Condense via a "top 5 by volume" treatment.
 
 ## Template — copy verbatim, fill in placeholders
 
@@ -79,8 +79,8 @@ See `services/<service-name>/SERVICE_KNOWLEDGE.md` for:
 
 1. **One TEAM_KNOWLEDGE.md per non-trivial team.** Trivial = 0 owned monitors + 0 owned dashboards + 0 owned services. Skip those.
 2. **Ownership-mismatch traps must be called out up front.** If a team's monitors are owned by another team's ID (like the health-aggregator / infra situation above), document it in both team dossiers.
-3. **Don't duplicate from top-level docs.** The cluster ↔ customer table lives in `COMPANY_TELEMETRY_KNOWLEDGE.md`; don't paste it into every team file. Reference it.
+3. **Don't duplicate from top-level docs.** The cluster ↔ customer table lives in `COMPANY_TELEMETRY_KNOWLEDGE.md`. Don't paste it into every team file. Reference it.
 4. **Don't list every owned service in prose.** The closing section has the dossier list. Prose services in "What they own" should be the headline ones, not an exhaustive inventory.
 5. **"Typical incident shapes" must cite real incidents.** Not fabricated, not generic. Grep `incident-history` for each team's involvement and distill the top 2–4 recurring shapes. If only 1 incident fits a shape, don't inflate it into more.
-6. **Dashboards tagged `[Person]` are scratch.** Mention them only with the "skip unless debugging that person's draft" caveat; never recommend them as primary.
+6. **Dashboards tagged `[Person]` are scratch.** Mention them only with the "skip unless debugging that person's draft" caveat. Never recommend them as primary.
 7. **The orchestrator writes these, not subagents.** These files require cross-team visibility to write well. Subagents don't see the other teams' files during their narrow per-service tasks.

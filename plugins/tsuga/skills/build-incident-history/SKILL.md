@@ -39,7 +39,7 @@ To hand the whole flow — build, then health check — to one agent in a single
 3. [`references/SUMMARY_TEMPLATE.md`](references/SUMMARY_TEMPLATE.md) — the canonical SUMMARY.md shape with exemplar section content.
 4. [`references/LESSONS.md`](references/LESSONS.md) — the gotchas that will bite you if you skip them.
 5. [`references/SUBAGENT_PROMPT.md`](references/SUBAGENT_PROMPT.md) — exact prompt template for the per-incident fan-out.
-6. [`references/VERIFICATION.md`](references/VERIFICATION.md) — the acceptance gates. Every incident folder must pass before shipping.
+6. [`references/VERIFICATION.md`](references/VERIFICATION.md) — the acceptance gates. Every incident folder must pass before you ship the archive.
 
 ## Key principles
 

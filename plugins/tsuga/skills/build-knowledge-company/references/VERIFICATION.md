@@ -27,14 +27,14 @@ resolving; and the forbidden-token sweep (tool pseudo-syntax, singular resource 
 of the first `tsuga` command in a random sample of dossiers — it inspects shape, it does not run
 anything.
 
-Exit code 0 on both is the bar. WARNs are informational; read them and decide.
+Exit code 0 on both is the bar. WARNs are informational. Read them and decide.
 
 The four gates below are what the linter cannot reach. Run them by hand.
 
 ## Gate A — sampled command execution
 
 The only gate that catches an invented metric name or monitor ID. Take 5 random dossiers, paste
-every `tsuga` command from their Ready-to-run sections into a shell, and confirm each one parses
+every `tsuga` command from their Ready-to-run sections into a shell, and verify each one parses
 and returns a response. Empty results (`[]` from a search, `{"timestamps":[],"series":[]}` from a timeseries) pass; a CLI or API error
 does not.
 
@@ -54,7 +54,7 @@ not by an empty screen.
 
 ## Gate B — aggregation body sanity
 
-Aggregation heredocs have the most places to go wrong. Spot-check 3:
+Aggregation heredocs have the most places to go wrong. Verify 3 of them:
 
 ```bash
 grep -lr "tsuga aggregation" "$OUT"/teams \
@@ -115,7 +115,7 @@ rebuild and the root cause ships to the next fleet.
 |---|---|
 | Missing sections | `SERVICE_KNOWLEDGE_TEMPLATE.md`, then regenerate those services |
 | Forbidden tokens | `CLI_TRANSLATION.md` or the contract reference in `SUBAGENT_PROMPT.md` |
-| Gate A / Gate B | the command shapes in `CLI_TRANSLATION.md` and the template; re-check them against `tsuga <command> --help` before regenerating |
+| Gate A / Gate B | the command shapes in `CLI_TRANSLATION.md` and the template; verify them against `tsuga <command> --help` before regenerating |
 | Gate C | the cross-link line in `SERVICE_KNOWLEDGE_TEMPLATE.md` |
 
 Regenerate the affected batch, then re-run every gate. Do not ship a partial pass.

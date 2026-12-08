@@ -75,7 +75,7 @@ for f in $files; do
 done
 ```
 
-Paste each block into a shell and confirm it parses and returns a response. Empty results (`[]`) pass; an error does not. A mistyped `tsuga` command prints **empty stdout**, so treat no output at all as a failure, not a pass.
+Paste each block into a shell and verify it parses and returns a response. Empty results (`[]`) pass; an error does not. A mistyped `tsuga` command prints **empty stdout**, so treat no output at all as a failure, not a pass.
 
 **Pass:** every sampled command executes cleanly.
 
@@ -113,6 +113,6 @@ Thin inputs make subagents produce valid-looking hallucination that every automa
 
 ## If a gate fails
 
-Do not hand-edit individual files — a failure in one sampled file is a template-wide bug. Fix the root cause in `SUMMARY_TEMPLATE.md`, `SUBAGENT_PROMPT.md` or `LESSONS.md`, regenerate the affected batch, re-run the gate. This keeps the archive reproducible.
+Do not hand-edit individual files. A failure in one sampled file is a template-wide bug. Fix the root cause in `SUMMARY_TEMPLATE.md`, `SUBAGENT_PROMPT.md` or `LESSONS.md`, regenerate the affected batch, re-run the gate. This keeps the archive reproducible.
 
 The one exception is `_inventory.csv`: regenerating it is one script (`PROCEDURE.md` Phase 4), so fix it directly.

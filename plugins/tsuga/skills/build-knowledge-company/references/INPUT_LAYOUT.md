@@ -4,13 +4,13 @@ Unlike `build-incident-history`, this skill is mostly driven by **live queries**
 
 ## Required access (live)
 
-Before starting Phase 0:
+Before you start Phase 0:
 
 - **Tsuga CLI authenticated.** Needs read access to teams, monitors, dashboards, log-routes, notification-rules, services, logs, traces, metrics and aggregations.
-- **Tsuga MCP tools available to the orchestrating agent.** Subagents fan out via the orchestrator and will hit MCP tools for the discovery / scoring / live-probe phases. MCP is fine for *internal* probes; the *output* dossiers must carry `tsuga` CLI commands.
+- **Tsuga MCP tools available to the orchestrating agent.** Subagents fan out via the orchestrator and will hit MCP tools for the discovery / scoring / live-probe phases. MCP is fine for *internal* probes. The *output* dossiers must carry `tsuga` CLI commands.
 - **GitHub access** — optional. No phase calls `gh`; the repo-to-service mapping is read from `inputs/codebase-repos.json` in Phase 5, falling back to the `teams` field on `tsuga services list`.
 
-Confirm:
+Verify:
 
 ```bash
 tsuga auth whoami                 # calls the API; proves the token is live and names the org
@@ -44,7 +44,7 @@ inputs/
 ]
 ```
 
-This file feeds the team annotation in each service dossier's header. Without it, ownership falls back to the `teams` field on `tsuga services list` — the same mapping Phase 1 scores teams with, and one that reads by team name rather than id (see `PROCEDURE.md §"Identity fields, once"`). That fallback records the team telemetry carries, not who owns or answers for the service, and it can surprise: `analytics-engine` may live in a `platform`-owned repo while its team tag says `data`. Both sources are correct in their own way; the JSON file lets you choose.
+This file feeds the team annotation in each service dossier's header. Without it, ownership falls back to the `teams` field on `tsuga services list` — the same mapping Phase 1 scores teams with, and one that reads by team name rather than id (see `PROCEDURE.md §"Identity fields, once"`). That fallback records the team telemetry carries, not who owns or answers for the service, and it can surprise: `analytics-engine` can live in a `platform`-owned repo while its team tag says `data`. Both sources are correct in their own way; the JSON file lets you choose.
 
 ## What the raw docs contribute (if present)
 
@@ -65,7 +65,7 @@ If none of these exist, the skill still builds — Phase 1 infers everything fro
 - Per-service diagnostic-path mining (what commands have responders actually used?).
 - Per-service incident-shape distillation (the "Typical incident shapes" section).
 
-If this doesn't exist yet, build it first. Do not fake it — service dossiers without validated incident shapes are worth much less.
+If this doesn't exist yet, build it first. Do not fake it. Service dossiers without validated incident shapes are worth much less.
 
 ## Live discovery
 
@@ -89,4 +89,4 @@ Phase 4 pre-digests discovery output into per-service helper directories so each
 └── …
 ```
 
-Do NOT put per-service data in a subagent's main input tree — the subagent should receive pointers to these helper files and read only what it needs.
+Do NOT put per-service data in a subagent's main input tree. The subagent should receive pointers to these helper files and read only what it needs.

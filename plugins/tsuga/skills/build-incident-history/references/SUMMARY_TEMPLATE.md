@@ -11,7 +11,7 @@ The canonical section order. `VERIFICATION.md` Gate 2 checks that the seven load
 
 Subagents emit exactly these sections in this order. The retrieval layer relies on stable section names for partial-read optimizations, so do not rename, reorder or add.
 
-Keep the total length under ~400 lines per incident. If you hit 400, trim — most overflow comes from unedited Slack dumps and is fine to lose. The Diagnostic path section is the one to preserve at all costs.
+Keep the total length under ~400 lines per incident. If you hit 400, trim. Most overflow comes from unedited Slack dumps and is fine to lose. The Diagnostic path section is the one to preserve at all costs.
 
 ---
 
@@ -102,7 +102,7 @@ One paragraph. What was actually wrong. If the Slack thread debated multiple hyp
 
 ## Remediation
 
-What fixed it, including (a) the immediate mitigation (rollback, scale up, restart) and (b) the durable fix (PR link). If the durable fix is still pending, say so.
+What fixed it, including (a) the immediate mitigation (rollback, scale up, restart) and (b) the durable fix (PR link). If the durable fix is still pending, write that.
 
 - Immediate: {action}
 - Durable: {PR or "pending"}
