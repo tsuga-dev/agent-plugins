@@ -7,7 +7,7 @@ description: "Load this first, before running any tsuga command, for a declared 
 
 Answers what the telemetry says, read-only, in two modes: an **incident** (a declared incident, a
 monitor that fired, an RCA) or **exploration** (is a service healthy, which errors, what is slow, one
-trace, what separates two groups of spans, a named technology). It mutates nothing, except the
+trace, what separates two groups of spans or logs, a named technology). It mutates nothing, except the
 incident's proofs dashboard once the user confirms it. Reviewing configuration, getting missing data in,
 and fixing assets belong to the sibling skills listed under Hand-offs.
 
@@ -36,7 +36,7 @@ path. They never appear in search. If a fetch fails, retry once. For a `referenc
 ## Where to start
 
 Each signal has its own summary to run before raw data: **log patterns** for logs, the latency
-summary or trace summary for one trace, contrast sets for groups of spans.
+summary or trace summary for one trace, contrast sets for groups of spans or logs.
 
 | Question | First move | Fetch |
 | --- | --- | --- |

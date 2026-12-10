@@ -22,6 +22,7 @@ The CLI names a resource in the plural and the verb second: `tsuga <resource-plu
 | `list-new-error-patterns` | `tsuga logs new-error-patterns` |
 | `list-error-pattern-increases` | `tsuga logs error-pattern-increases` |
 | `get-contrast-sets` | `tsuga traces contrast-sets` |
+| `get-log-contrast-sets` | `tsuga logs contrast-sets` |
 | `aggregate-scalar` | `tsuga aggregation scalar` |
 | `aggregate-timeseries` | `tsuga aggregation timeseries` |
 | `list-metrics` / `get-metric` | `tsuga metrics list` / `tsuga metrics get <name>` |
