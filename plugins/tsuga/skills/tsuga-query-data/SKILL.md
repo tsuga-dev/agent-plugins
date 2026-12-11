@@ -48,7 +48,7 @@ Where the time went in one trace comes from `tsuga traces latency-summary`, neve
 
 When another skill sent you for a query, return the result, window and query to it and let it continue its job. Hand the job over only when the user needs an explanation, a review, a change or a plan rather than a result:
 
-- What the data shows: an incident, a service's health, errors, latency, one trace, a contrast: `tsuga-investigate`.
+- What the data shows: an incident, a service's health, why a chart moved, errors, latency, one trace, a contrast: `tsuga-investigate`.
 - How good a configuration is: coverage, the quality report, unused metrics, a dashboard review: `tsuga-audit`.
 - Create, update or delete a dashboard, monitor, SLO, route, rule or any other asset: `tsuga-build-assets`.
 - Get telemetry in: SDK, Collector, which signal, data that does not arrive: `tsuga-collect-data`.
