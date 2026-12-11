@@ -104,6 +104,7 @@ meaning is unresolved (what counts as success, which population, who gets paged)
 | tag policies       | `account-and-settings/tag-policies`, `account-and-settings/guides/how-to-configure-tag-policies`         | `api/createTagPolicy`, `api/updateTagPolicy`                    |
 | teams              | `account-and-settings/teams`, `account-and-settings/guides/how-to-create-a-team`                         | `api/createTeam`, `api/updateTeam`                              |
 | custom global roles | `account-and-settings/roles-and-permissions`, `account-and-settings/guides/how-to-create-a-custom-global-role` | `api/createCustomRole`, `api/updateCustomRole`            |
+| SAML configurations (in-app and Code Mode only) | `account-and-settings/authentication/saml-configuration`, `account-and-settings/authentication/jit-provisioning` | `api/createSamlConfig`, `api/updateSamlConfig` |
 | ingestion keys     | `account-and-settings/api-keys`, `account-and-settings/guides/how-to-create-an-ingestion-key`; one key shared by several teams: `account-and-settings/guides/how-to-override-data-ownership-on-an-ingestion-key` | `api/createIngestionApiKey`, `api/updateIngestionApiKey`        |
 | public tokens      | `account-and-settings/api-keys`                                                                          | `api/createPublicToken`, `api/updatePublicToken`                |
 | cloud accounts     | `categorize/cloud-resources`, then the provider's setup: `integrations/aws/how-to-connect-an-aws-account-to-cloud-resources`, `integrations/azure/how-to-connect-an-azure-subscription-to-cloud-resources` or `integrations/gcp/how-to-connect-a-gcp-project-to-cloud-resources` | `api/createCloudAccount`, `api/updateCloudAccount`              |
@@ -122,8 +123,8 @@ No command deletes telemetry events: give the user `account-and-settings/data-de
 
 ## Administration
 
-The first three bullets apply to teams, custom global roles, membership, keys, tokens, and retention
-and tag policies. The rest apply to every asset.
+The first three bullets apply to teams, custom global roles, SAML configurations, membership, keys,
+tokens, and retention and tag policies. The rest apply to every asset.
 
 - Before the change, tell the user the desired state, the people and resources affected, the
   permission it needs, and what depends on the resource. Never widen access to finish a task, such
