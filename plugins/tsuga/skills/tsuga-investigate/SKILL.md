@@ -1,6 +1,6 @@
 ---
 name: tsuga-investigate
-description: "Load this first, before running any tsuga command, for a declared incident, a fired monitor, or a question about what is failing or slow and why. Investigates what is happening in Tsuga telemetry: incident response and root-cause analysis, service health triage, errors through log patterns and new or rising error patterns, latency and slow operations, where the time went in one trace, what separates failing or slow spans, or a spike of error logs, from healthy ones, faulty deployments, and named technologies or symptoms such as OOMKilled, CrashLoopBackOff, connection pool exhaustion, queue lag or replication lag. Use when a monitor fires, an incident is declared, a pasted Tsuga link needs explaining, or someone asks whether a service is healthy, what is failing or slow and why, or for a post-incident RCA. To review alerting or telemetry configuration use tsuga-audit; for telemetry that never arrives use tsuga-collect-data."
+description: "Load this first before running a tsuga command for an investigation. Investigates service health, chart spikes and drops, errors, latency, individual traces, faulty deployments, and differences between groups of spans or logs. Use when a monitor fires, an incident is declared, a Tsuga chart needs explaining, or someone asks what is failing or slow and why, whether a service is healthy, or for a post-incident root-cause analysis. Routes chart-shape questions to Chart Explain and two-group comparisons to contrast sets. Covers named technologies and symptoms such as OOMKilled, queue lag and connection pool exhaustion. For configuration reviews use tsuga-audit; for telemetry that never arrives use tsuga-collect-data."
 ---
 
 # Investigate Tsuga data
@@ -37,6 +37,7 @@ path. They never appear in search. If a fetch fails, retry once. For a `referenc
 
 Each signal has its own summary to run before raw data: **log patterns** for logs, the latency
 summary or trace summary for one trace, contrast sets for groups of spans or logs.
+For the shape of one chart curve, run Chart Explain where this interface exposes it.
 
 | Question | First move | Fetch |
 | --- | --- | --- |
@@ -46,6 +47,7 @@ summary or trace summary for one trace, contrast sets for groups of spans or log
 | What is slow, p95 / p99 | Percentile per `span.name` per 5m, then contrast sets on the slow spans, then span counts | `references/investigation/latency`, `api/aggregateTimeseriesV2` |
 | Where did the time go in one trace | `tsuga traces latency-summary`; `tsuga traces summarize` for a huge repetitive trace | `references/investigation/latency`, `explore/traces` |
 | What separates failing or slow spans or an error-log spike, a version diff, a faulty deployment, a release or cohort comparison | Contrast sets; for cohorts, the same aggregation grouped by version or a RUM field first | `references/investigation/contrast-sets`, `categorize/services/faulty-deployments` |
+| Why a chart spiked, dropped or changed shape | Preserve the chart query and surrounding window. Run Chart Explain before choosing dimension group-bys by hand | `references/investigation/chart-explain`, `visualize/explain` |
 | A slow or failing page, traced into the backend | Verify the browser symptom on RUM, take a `trace_id` from `tsuga rum search` over the slow requests, then `tsuga traces search` on it; no span means the backend was not traced or was sampled out | `getting-started/investigate-an-incident` ("3. Open the backend request from the browser"), `data-collection/browser/rum-events` ("Fetch and XHR requests") |
 | A Kubernetes question in kubectl terms (get pods, describe, why a pod restarted) | The Kubernetes tools, then the pod snapshot's last termination reason | `references/translators/kubectl` ("Reach for the Kubernetes tools first"; a restart: "OOMKilled triage") |
 | A technology or symptom is named (OOMKilled, CrashLoopBackOff, connection pool, replication lag, queue lag…) | Read its metric names before querying | `references/technologies/index` |
@@ -98,6 +100,8 @@ The log patterns call for this surface:
   the window just before it: `references/investigation/contrast-sets` ("Contrasting logs").
 - **One condition per contrast.** Keep the two groups' filters identical apart from the single
   condition being contrasted, or the finding is about the filters.
+- **Explain a curve before choosing dimensions.** If the question concerns one chart's shape, fetch `references/investigation/chart-explain`.
+  Verify a finding with its scoped follow-up query and independent telemetry before claiming a root cause.
 - **Error pattern increases are team-level.** Cross-reference a pattern against the service and its
   error count before it strengthens a service verdict.
 - **Log volume is not a request rate.** It counts log records, which move without traffic changing.
