@@ -99,7 +99,7 @@ meaning is unresolved (what counts as success, which population, who gets paged)
 | log routes         | `process/routes/index`, `process/routes/log-processors`, `process/guides/log-route-libraries`            | `api/createRoute`, `api/updateRoute`                            |
 | metric routes      | `process/routes/index`, `process/routes/metric-processors`                                               | `api/createMetricRoute`, `api/updateMetricRoute`                |
 | span routes        | `process/routes/index`, `process/routes/span-processors`                                                 | `api/createSpanRoute`, `api/updateSpanRoute`                    |
-| RUM routes (in-app and Code Mode only) | `process/routes/index`, `process/routes/span-processors` (same processors)                               | `api/createRumRoute`, `api/updateRumRoute`                      |
+| RUM routes (in-app and Code Mode only) | `process/routes/index`, `process/routes/rum-processors`                                                  | `api/createRumRoute`, `api/updateRumRoute`                      |
 | retention policies | `account-and-settings/retention`, `account-and-settings/guides/how-to-configure-data-retention-policies` | `api/createRetentionPolicy`, `api/updateRetentionPolicy`        |
 | tag policies       | `account-and-settings/tag-policies`, `account-and-settings/guides/how-to-configure-tag-policies`         | `api/createTagPolicy`, `api/updateTagPolicy`                    |
 | teams              | `account-and-settings/teams`, `account-and-settings/guides/how-to-create-a-team`                         | `api/createTeam`, `api/updateTeam`                              |
@@ -149,7 +149,7 @@ tokens, and retention and tag policies. The rest apply to every asset.
   evaluates a new log, metric or span route last. Create the route disabled. Ask the user to verify
   its rank in the app (`process/routes/index`). Enable the route after the user answers.
 - If the user asks for a RUM route or its rank, tell the user that no command here manages RUM
-  routes.
+  routes. Give the user the **RUM routes** tab of the Routes page (`process/routes/index`).
 - After a timeout or a partial change across several resources, read each one back and reconcile
   before you retry or tell the user the result.
 
