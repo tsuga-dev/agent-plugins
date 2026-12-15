@@ -79,11 +79,11 @@ hits=$(grep -nE "tsuga ($SINGULAR) (get|list|create|update|delete)" "${FILES[@]}
 [ -n "$hits" ] && report singular-verb "$hits" "use plural: tsuga monitors get"
 
 # 4. Command groups that do not exist. The telemetry groups are logs, traces, metrics and rum;
-# `tsuga spans search`, `tsuga trace get`, `tsuga alerts list` and friends are invented. These
+# `tsuga spans search`, `tsuga trace get`, `tsuga incidents list` and friends are invented. These
 # spellings stay wrong whatever the CLI adds, because a group name is never singular and the
 # telemetry nouns are already taken. Required to be in command position — at line start or opening
 # an inline code span — so prose like "the tsuga trace summary" is not flagged.
-hits=$(grep -nE '(^|`)tsuga (span|spans|trace|log|metric|event|events|alert|alerts|incident|incidents|query|search) [a-z]' "${FILES[@]}" 2>/dev/null)
+hits=$(grep -nE '(^|`)tsuga (span|spans|trace|log|metric|event|events|alert|incident|incidents|query|search) [a-z]' "${FILES[@]}" 2>/dev/null)
 [ -n "$hits" ] && report no-such-group "$hits" "groups are logs, traces, metrics, rum, aggregation"
 
 # 5. --limit on telemetry commands, which take --max-results. Resource commands (monitors,

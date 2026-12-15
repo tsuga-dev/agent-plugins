@@ -104,7 +104,7 @@ meaning is unresolved (what counts as success, which population, who gets paged)
 | tag policies       | `account-and-settings/tag-policies`, `account-and-settings/guides/how-to-configure-tag-policies`         | `api/createTagPolicy`, `api/updateTagPolicy`                    |
 | teams              | `account-and-settings/teams`, `account-and-settings/guides/how-to-create-a-team`                         | `api/createTeam`, `api/updateTeam`                              |
 | custom global roles | `account-and-settings/roles-and-permissions`, `account-and-settings/guides/how-to-create-a-custom-global-role` | `api/createCustomRole`, `api/updateCustomRole`            |
-| SAML configurations (in-app and Code Mode only) | `account-and-settings/authentication/saml-configuration`, `account-and-settings/authentication/jit-provisioning` | `api/createSamlConfig`, `api/updateSamlConfig` |
+| SAML configurations (not in MCP) | `account-and-settings/authentication/saml-configuration`, `account-and-settings/authentication/jit-provisioning` | `api/createSamlConfig`, `api/updateSamlConfig` |
 | ingestion keys     | `account-and-settings/api-keys`, `account-and-settings/guides/how-to-create-an-ingestion-key`; one key shared by several teams: `account-and-settings/guides/how-to-override-data-ownership-on-an-ingestion-key` | `api/createIngestionApiKey`, `api/updateIngestionApiKey`        |
 | public tokens      | `account-and-settings/api-keys`                                                                          | `api/createPublicToken`, `api/updatePublicToken`                |
 | cloud accounts     | `categorize/cloud-resources`, then the provider's setup: `integrations/aws/how-to-connect-an-aws-account-to-cloud-resources`, `integrations/azure/how-to-connect-an-azure-subscription-to-cloud-resources` or `integrations/gcp/how-to-connect-a-gcp-project-to-cloud-resources` | `api/createCloudAccount`, `api/updateCloudAccount`              |
@@ -115,8 +115,8 @@ resources (dashboards, monitors, SLOs), fetch `account-and-settings/guides/how-t
 
 `tsuga team-memberships` adds and removes team members. It cannot change a member's team role:
 give the user `account-and-settings/teams`.
-No command sends invitations or creates operation keys: give the user
-`account-and-settings/guides/how-to-invite-members` or
+`tsuga invitations create` invites people and `tsuga invitations list` shows the pending
+invitations. No command creates operation keys: give the user
 `account-and-settings/guides/how-to-create-and-use-an-operation-key`.
 No command connects, edits or removes cloud accounts: give the user `categorize/cloud-resources`.
 No command deletes telemetry events: give the user `account-and-settings/data-deletion`.
