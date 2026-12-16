@@ -69,8 +69,8 @@ Infer the runtime from the repository (on the in-app surface, ask the user), the
 
 Follow the pages for Collector processor order and OTTL syntax rather than a remembered order or grammar.
 
-If the user wants logs parsed inside Tsuga, hand off to `tsuga-build-assets`. If the user wants
-values masked inside Tsuga, give the user `process/sensitive-data-scanner`.
+If the user wants logs parsed inside Tsuga, or values masked inside Tsuga with a sensitive data
+scanner rule (`process/sensitive-data-scanner`), hand off to `tsuga-build-assets`.
 
 ## Signal choice
 

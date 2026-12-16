@@ -1,6 +1,6 @@
 ---
 name: tsuga-build-assets
-description: "Creates, updates and deletes Tsuga assets safely: dashboards and widgets, monitors, SLOs, notification and adaptive rules, integrations, silences, log, metric and span routes, retention and tag policies, teams, custom roles, ingestion keys, public tokens and folders. Verifies every embedded query, reads an asset before updating it, and confirms each change first. Use when asked to build, edit, fix, move or delete one of these assets, add or repair a widget or layout, set up alerting or routing, or apply a fix tsuga-audit recommended. For a goal with no asset defined yet (what to alert on), use tsuga-design first; for what the data shows, tsuga-investigate; to review an asset without changing it, tsuga-audit; for a query with no asset use tsuga-query-data."
+description: "Creates, updates and deletes Tsuga assets safely: dashboards and widgets, monitors, SLOs, notification and adaptive rules, integrations, silences, log, metric and span routes, retention and tag policies, teams, custom roles, sensitive data scanner rules, ingestion keys, public tokens and folders. Verifies every embedded query, reads an asset before updating it, and confirms each change first. Use when asked to build, edit, fix, move or delete one of these assets, add or repair a widget or layout, set up alerting or routing, or apply a fix tsuga-audit recommended. For a goal with no asset defined yet (what to alert on), use tsuga-design first; for what the data shows, tsuga-investigate; to review an asset without changing it, tsuga-audit; for a query with no asset use tsuga-query-data."
 ---
 
 # Build Tsuga assets
@@ -105,11 +105,13 @@ meaning is unresolved (what counts as success, which population, who gets paged)
 | teams              | `account-and-settings/teams`, `account-and-settings/guides/how-to-create-a-team`                         | `api/createTeam`, `api/updateTeam`                              |
 | custom global roles | `account-and-settings/roles-and-permissions`, `account-and-settings/guides/how-to-create-a-custom-global-role` | `api/createCustomRole`, `api/updateCustomRole`            |
 | SAML configurations (not in MCP) | `account-and-settings/authentication/saml-configuration`, `account-and-settings/authentication/jit-provisioning` | `api/createSamlConfig`, `api/updateSamlConfig` |
+| sensitive data scanner rules (update only) | `process/sensitive-data-scanner` | `api/updateSensitiveDataScannerRule` |
 | ingestion keys     | `account-and-settings/api-keys`, `account-and-settings/guides/how-to-create-an-ingestion-key`; one key shared by several teams: `account-and-settings/guides/how-to-override-data-ownership-on-an-ingestion-key` | `api/createIngestionApiKey`, `api/updateIngestionApiKey`        |
 | public tokens      | `account-and-settings/api-keys`                                                                          | `api/createPublicToken`, `api/updatePublicToken`                |
 | cloud accounts     | `categorize/cloud-resources`, then the provider's setup: `integrations/aws/how-to-connect-an-aws-account-to-cloud-resources`, `integrations/azure/how-to-connect-an-azure-subscription-to-cloud-resources` or `integrations/gcp/how-to-connect-a-gcp-project-to-cloud-resources` | `api/createCloudAccount`, `api/updateCloudAccount`              |
 
-Each asset's delete and get operations sit beside these on the same `api/` naming. When the user
+Each asset's delete and get operations sit beside these on the same `api/` naming. Sensitive data
+scanner rules have no delete operation. When the user
 manages the asset as code, fetch `references/iac/terraform`. When the user manages it as Kubernetes
 resources (dashboards, monitors, SLOs), fetch `account-and-settings/guides/how-to-manage-tsuga-with-the-kubernetes-operator`.
 
@@ -123,8 +125,9 @@ No command deletes telemetry events: give the user `account-and-settings/data-de
 
 ## Administration
 
-The first three bullets apply to teams, custom global roles, SAML configurations, membership, keys,
-tokens, and retention and tag policies. The rest apply to every asset.
+The first three bullets apply to teams, custom global roles, SAML configurations, sensitive data
+scanner rules, membership, keys, tokens, and retention and tag policies. The rest apply to every
+asset.
 
 - Before the change, tell the user the desired state, the people and resources affected, the
   permission it needs, and what depends on the resource. Never widen access to finish a task, such
@@ -141,9 +144,8 @@ tokens, and retention and tag policies. The rest apply to every asset.
   and create another. A public token is not a secret: get and list return it, and the SDK config
   needs it. No API operation rotates a key or token. To replace one, create the new one, ask the
   user to move the clients to it, then delete the old one.
-- App only, on every interface: restore (step 5), the rank of a log, metric or span route, sensitive
-  data scanner rules (`process/sensitive-data-scanner`), Terraform export
-  (`account-and-settings/guides/how-to-export-a-resource-as-terraform`), dashboard report
+- App only, on every interface: restore (step 5), the rank of a log, metric or span route, Terraform
+  export (`account-and-settings/guides/how-to-export-a-resource-as-terraform`), dashboard report
   scheduling (`visualize/guides/how-to-schedule-a-dashboard-report`) and a dashboard from the
   Templates catalog (`visualize/guides/how-to-create-a-dashboard-from-a-template`). Give the user the page. Tsuga
   evaluates a new log, metric or span route last. Create the route disabled. Ask the user to verify
