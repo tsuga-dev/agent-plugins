@@ -18,7 +18,7 @@ Read this before you start, and re-read it before each subagent batch. Command s
 It means the subagent believes its own grep returned zero. Sample 5–10 output files by eye and
 verify independently:
 
-- Do the Golden signals cite metric names that resolve via `tsuga metrics get <name>`?
+- Do the Golden signals cite metric names that appear in `/tmp/metrics.json`, the `tsuga metrics list --all` output?
 - Do the Monitor reproductions use IDs that resolve via `tsuga monitors get <id>`?
 - Does at least one Ready-to-run command execute cleanly when pasted into a shell?
 
@@ -121,9 +121,9 @@ It lists the cluster's metric-name catalog and ignores `--from` / `--to` — the
 returns the same rows at `-5m` and at `-30d` — and it keeps a name for weeks after the metric
 stops reporting. So a name being in the list says nothing about whether that metric arrived in
 the window you care about; only an `aggregation scalar` count over the window does. The list is
-also paginated and returns only the first page unless you pass `--all`, so a name missing from an
-unsearched first page proves nothing; a name missing from `--search <name>` or `--all` output has
-not reported for weeks, if ever. A Golden signal citing a name the full list does not carry is the
+also paginated and returns only the first page unless you pass `--all`, so a name missing from a
+first page proves nothing, searched or not; a name missing from `--all` output, with or without
+`--search <name>`, has not reported for weeks, if ever. A Golden signal citing a name the full list does not carry is the
 one to challenge.
 
 ## Process

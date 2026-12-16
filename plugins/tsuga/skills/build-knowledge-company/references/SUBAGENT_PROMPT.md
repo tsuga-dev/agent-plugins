@@ -42,8 +42,8 @@ tsuga logs search --query "context.env:prod context.service.name:{svc}" --from=-
 # 2. Top error patterns in the last 24h
 tsuga logs patterns --query "context.env:prod context.service.name:{svc} level:ERROR" --from=-24h
 
-# 3. Metric catalog (names only, not proof of recent data)
-tsuga metrics list --search "{svc-prefix}"
+# 3. Metric catalog: name, type, unit and temporality per metric (not proof of recent data)
+tsuga metrics list --search "{svc-prefix}" --all
 
 # 4. Service metadata (team membership, versions). One row per (service, env). The search
 #    filters on the server, so the 1,000-name list cap can't hide it; jq drops partial-name matches.

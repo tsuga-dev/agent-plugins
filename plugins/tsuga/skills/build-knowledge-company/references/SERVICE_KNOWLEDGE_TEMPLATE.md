@@ -110,7 +110,7 @@ Traffic / errors / latency / saturation. Each signal names a **specific metric o
 | Latency | p95 of `{metric}` | <{ms}ms | >{ms}ms | `{monitor_id}` |
 | Saturation | `{queue_depth_or_pool_metric}` | <{N} | >{N} | `{monitor_id}` |
 
-If any signal has no live-metric backing (i.e., `tsuga metrics list --search <prefix>` finds no metric for it), write explicitly: "No emitted metric for this signal; derive by log count." Don't invent a metric name.
+If any signal has no live-metric backing (i.e., `tsuga metrics list --search <prefix> --all` finds no metric for it), write explicitly: "No emitted metric for this signal; derive by log count." Don't invent a metric name.
 
 ## Log shape
 
@@ -183,7 +183,7 @@ What's grounded in live evidence, what's inferred, and what the reader should re
 - **High confidence:** {monitor IDs, metric names, log patterns — anything pulled from authoritative sources and cross-validated}.
 - **Medium confidence:** {things pulled from docs or team dossier but not re-probed live; dashboard counts from an aggregate that may have paginated}.
 - **Low confidence / inferred:** {things the agent guessed, e.g., "probably uses Redis because the image name suggests it" — mark these clearly}.
-- **What to refresh:** "`tsuga metrics list` is a catalog, not a window: a name absent from a `--search` or `--all` result has not reported for weeks, if ever (absence from an unsearched first page proves nothing), but a name present proves nothing about the period — verify a metric is live with an `aggregation scalar` count over the window you care about."
+- **What to refresh:** "`tsuga metrics list` is a catalog, not a window: a name absent from an `--all` result, with or without `--search`, has not reported for weeks, if ever (absence from a first page proves nothing, searched or not), but a name present proves nothing about the period — verify a metric is live with an `aggregation scalar` count over the window you care about."
 - **Source material quality:** flag here if `monitors.json`/`dashboards.json`/`incident-files.txt` inputs were empty at collect time.
 
 This section is load-bearing. It's what tells a future investigator which claims in the dossier to trust and which to re-verify.
@@ -204,7 +204,7 @@ This section is load-bearing. It's what tells a future investigator which claims
 
 ### On content
 
-6. **Every metric name must be real.** Before you write a metric in Golden signals, verify it with `tsuga metrics get <name>`. If that returns not found, write that in Confidence (low emission? renamed?) rather than writing a plausible-looking name.
+6. **Every metric name must be real.** Before you write a metric in Golden signals, find its name, type and unit in the `tsuga metrics list --search <prefix> --all` output. A search without `--all` returns only the first 100 matches. If the name is absent from the `--all` output, write that in Confidence (low emission? renamed?) rather than writing a plausible-looking name. Run `tsuga metrics get <name>` only for the attributes of one metric, never once per name.
 7. **Every monitor ID must be real.** If the subagent's input `monitors.json` is empty, don't invent IDs. Write "None owned directly; see §Incident shapes for shared monitors."
 8. **Live probe at least once.** Run `tsuga logs search --query "context.service.name:{service}" --from=-24h --max-results 50` before you write Log shape, widening to `-48h`, then `-72h`, only if it returns nothing. The patterns must come from real output.
 9. **Cite incident SUMMARY paths explicitly.** `skills/incident-history/references/incidents/INC-xxxx/SUMMARY.md` — the full relative path. Don't just say "INC-xxxx".
