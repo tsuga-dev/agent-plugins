@@ -25,7 +25,8 @@ and fixing assets belong to the sibling skills listed under Hand-offs.
 
 Before your first `tsuga` command, read the `tsuga-cli` skill.
 No command reads live firing state (`alert/ongoing-alerts`): when the user was paged, ask for the
-monitor id or link and run the sweep meanwhile.
+monitor id or link and run the sweep meanwhile. If the user gives an alert page link
+(`/alerts/monitors/<alertId>`), ask for the monitor id. That link names no monitor.
 
 ## Documentation grounding
 
