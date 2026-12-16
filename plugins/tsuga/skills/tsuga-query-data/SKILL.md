@@ -25,7 +25,7 @@ Fetch a page with `tsuga docs get` by its exact path. `tsuga docs search` return
 | A body to start from, and what those pages leave out | `references/query/aggregation-body` |
 | Metric type and temporality to aggregate and function | `visualize/guides/how-to-choose-a-metric-aggregation` |
 | PromQL support; writing and fixing PromQL | `visualize/analytics/promql`; `visualize/guides/how-to-write-promql-queries` |
-| A technology's metric names | `references/technologies/index` |
+| Before your next query on a technology that the user names or the data shows (a span's `db.system.name` or `messaging.system`, a metric name prefix, a log's `context.log_format`): its caveats, incident shapes and metric names | `references/technologies/index` |
 | A query that returns 0 rows | `explore/guides/how-to-troubleshoot-an-empty-query-result` |
 | Profiles and unresolved frames | `data-collection/profiling` |
 | App URL shapes | `references/query/app-deep-links` |
