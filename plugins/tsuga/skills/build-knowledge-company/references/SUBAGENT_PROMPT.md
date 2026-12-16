@@ -25,6 +25,7 @@ Write a SERVICE_KNOWLEDGE.md dossier for the {company} service `{svc}` (owning t
 - Monitors targeting this service: `/tmp/service-data/{svc}/monitors.json`
 - Dashboards: `/tmp/service-data/{svc}/dashboards.json`
 - Incident SUMMARY.md files referencing this service: `/tmp/service-data/{svc}/incident-files.txt` (read the top 5 most relevant; focus on their `## Diagnostic path` sections)
+- Full metric catalog (`tsuga metrics list --all`): `/tmp/metrics.json`. Decide whether a metric name exists here, not from the prefix search.
 
 **Top-level context (skim, don't duplicate from):**
 - `skills/knowledge-company/references/COMPANY_GENERAL_KNOWLEDGE.md`
