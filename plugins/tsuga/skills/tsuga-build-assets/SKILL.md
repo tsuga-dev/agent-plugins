@@ -99,12 +99,12 @@ meaning is unresolved (what counts as success, which population, who gets paged)
 | log routes         | `process/routes/index`, `process/routes/log-processors`, `process/guides/log-route-libraries`            | `api/createRoute`, `api/updateRoute`                            |
 | metric routes      | `process/routes/index`, `process/routes/metric-processors`                                               | `api/createMetricRoute`, `api/updateMetricRoute`                |
 | span routes        | `process/routes/index`, `process/routes/span-processors`                                                 | `api/createSpanRoute`, `api/updateSpanRoute`                    |
-| RUM routes (in-app and Code Mode only) | `process/routes/index`, `process/routes/rum-processors`                                                  | `api/createRumRoute`, `api/updateRumRoute`                      |
+| RUM routes         | `process/routes/index`, `process/routes/rum-processors`                                                  | `api/createRumRoute`, `api/updateRumRoute`                      |
 | retention policies | `account-and-settings/retention`, `account-and-settings/guides/how-to-configure-data-retention-policies` | `api/createRetentionPolicy`, `api/updateRetentionPolicy`        |
 | tag policies       | `account-and-settings/tag-policies`, `account-and-settings/guides/how-to-configure-tag-policies`         | `api/createTagPolicy`, `api/updateTagPolicy`                    |
 | teams              | `account-and-settings/teams`, `account-and-settings/guides/how-to-create-a-team`                         | `api/createTeam`, `api/updateTeam`                              |
 | custom global roles | `account-and-settings/roles-and-permissions`, `account-and-settings/guides/how-to-create-a-custom-global-role` | `api/createCustomRole`, `api/updateCustomRole`            |
-| SAML configurations (not in MCP) | `account-and-settings/authentication/saml-configuration`, `account-and-settings/authentication/jit-provisioning` | `api/createSamlConfig`, `api/updateSamlConfig` |
+| SAML configurations | `account-and-settings/authentication/saml-configuration`, `account-and-settings/authentication/jit-provisioning` | `api/createSamlConfig`, `api/updateSamlConfig` |
 | sensitive data scanner rules (update only) | `process/sensitive-data-scanner` | `api/updateSensitiveDataScannerRule` |
 | ingestion keys     | `account-and-settings/api-keys`, `account-and-settings/guides/how-to-create-an-ingestion-key`; one key shared by several teams: `account-and-settings/guides/how-to-override-data-ownership-on-an-ingestion-key` | `api/createIngestionApiKey`, `api/updateIngestionApiKey`        |
 | public tokens      | `account-and-settings/api-keys`                                                                          | `api/createPublicToken`, `api/updatePublicToken`                |
@@ -115,8 +115,8 @@ scanner rules have no delete operation. When the user
 manages the asset as code, fetch `references/iac/terraform`. When the user manages it as Kubernetes
 resources (dashboards, monitors, SLOs), fetch `account-and-settings/guides/how-to-manage-tsuga-with-the-kubernetes-operator`.
 
-`tsuga team-memberships` adds and removes team members. It cannot change a member's team role:
-give the user `account-and-settings/teams`.
+`tsuga team-memberships` adds and removes team members, one at a time or in bulk, and `update`
+changes a member's team role. `tsuga users bulk-update-role` changes the global role of members.
 `tsuga invitations create` invites people and `tsuga invitations list` shows the pending
 invitations. No command creates operation keys: give the user
 `account-and-settings/guides/how-to-create-and-use-an-operation-key`.
@@ -134,8 +134,8 @@ asset.
   as a broader global role or an operation key with a wider scope. If the task needs wider access,
   ask the user how to continue.
 - If a user creates a team, Tsuga adds that user to it as **Team admin**. A team that an operation
-  key creates has no members. Adding every other member is a separate change. No agent interface
-  changes an existing member's global role, built-in or custom: give the user
+  key creates has no members. Adding every other member is a separate change. If no tool here
+  changes an existing member's global role, built-in or custom, give the user
   `account-and-settings/members`.
 - Ingestion keys, operation keys and public tokens are different contracts
   (`account-and-settings/api-keys`). An ingestion or operation key's secret is returned once, in
@@ -150,8 +150,7 @@ asset.
   Templates catalog (`visualize/guides/how-to-create-a-dashboard-from-a-template`). Give the user the page. Tsuga
   evaluates a new log, metric or span route last. Create the route disabled. Ask the user to verify
   its rank in the app (`process/routes/index`). Enable the route after the user answers.
-- If the user asks for a RUM route or its rank, tell the user that no command here manages RUM
-  routes. Give the user the **RUM routes** tab of the Routes page (`process/routes/index`).
+- `tsuga rum-routes modify-ranking` changes a RUM route's rank.
 - After a timeout or a partial change across several resources, read each one back and reconcile
   before you retry or tell the user the result.
 

@@ -24,9 +24,10 @@ and fixing assets belong to the sibling skills listed under Hand-offs.
   question. It is not a mandatory first step.
 
 Before your first `tsuga` command, read the `tsuga-cli` skill.
-No command reads live firing state (`alert/ongoing-alerts`): when the user was paged, ask for the
-monitor id or link and run the sweep meanwhile. If the user gives an alert page link
-(`/alerts/monitors/<alertId>`), ask for the monitor id. That link names no monitor.
+`tsuga alerts list` lists what is firing now (`alert/ongoing-alerts`).
+If the user gives an alert page link (`/alerts/monitors/<alertId>`), run `tsuga alerts list` and
+match its `alertId`. An operation key gets 403. If it does, or if no open alert matches, ask for the
+monitor id and run the sweep meanwhile.
 
 ## Documentation grounding
 
@@ -41,8 +42,8 @@ summary or trace summary for one trace, contrast sets for groups of spans or log
 
 | Question | First move | Fetch |
 | --- | --- | --- |
-| Is X healthy, where to start | Registry row, monitor inventory, sweep (rows a–f), verdict | `references/investigation/service-triage` |
-| What is broken, no service named | Live alerts first where your interface reads them. Then on each cluster (`tsuga clusters list`), error spans grouped by `context.service.name`, compared with the same hour a day earlier (never a window that contains it) and ranked by the change in count; call `tsuga services list` only filtered by env | `references/investigation/service-triage` |
+| Is X healthy, where to start | Registry row, monitor inventory and open alerts, sweep (rows a–f), verdict | `references/investigation/service-triage` |
+| What is broken, no service named | Live alerts first (`tsuga alerts list`). Then on each cluster (`tsuga clusters list`), error spans grouped by `context.service.name`, compared with the same hour a day earlier (never a window that contains it) and ranked by the change in count; call `tsuga services list` only filtered by env | `references/investigation/service-triage` |
 | Which errors, what is failing | Error count, then contrast sets on the failing spans (on the error logs when spans do not carry the errors), then log patterns on the scoped error filter, then what is new or rising, then ≤ 10 samples of the pattern that matters | `references/investigation/errors`, `explore/logs` |
 | What is slow, p95 / p99 | Percentile per `span.name` per 5m, then contrast sets on the slow spans, then span counts | `references/investigation/latency`, `api/aggregateTimeseriesV2` |
 | Where did the time go in one trace | `tsuga traces latency-summary`; `tsuga traces summarize` for a huge repetitive trace | `references/investigation/latency`, `explore/traces` |
