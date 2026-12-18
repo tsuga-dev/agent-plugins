@@ -138,7 +138,7 @@ is_read_only_tsuga_command() {
       fi
       return 1
       ;;
-    tsuga\ logs\ patterns\ *|tsuga\ logs\ new-error-patterns\ *|tsuga\ logs\ error-pattern-increases\ *|tsuga\ logs\ attributes\ *|tsuga\ metrics\ list*|tsuga\ metrics\ get\ *)
+    tsuga\ logs\ patterns\ *|tsuga\ logs\ new-error-patterns\ *|tsuga\ logs\ error-pattern-increases\ *|tsuga\ logs\ attributes\ *|tsuga\ metrics\ list*|tsuga\ metrics\ get\ *|tsuga\ issues\ list*|tsuga\ issues\ get\ *)
       has_from_to
       return
       ;;

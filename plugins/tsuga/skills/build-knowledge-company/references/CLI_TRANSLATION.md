@@ -26,6 +26,7 @@ The CLI names a resource in the plural and the verb second: `tsuga <resource-plu
 | `aggregate-scalar` | `tsuga aggregation scalar` |
 | `aggregate-timeseries` | `tsuga aggregation timeseries` |
 | `explain-timeseries` | `tsuga explain-timeseries` |
+| `query-issues` / `get-issue` | `tsuga issues list` / `tsuga issues get <id>` |
 | `list-metrics` / `get-metric` | `tsuga metrics list` / `tsuga metrics get <name>` |
 | `query-monitors` / `get-monitor` | `tsuga monitors list` / `tsuga monitors get <id>` |
 | `query-dashboards` / `get-dashboard` | `tsuga dashboards list` / `tsuga dashboards get <id>` |
