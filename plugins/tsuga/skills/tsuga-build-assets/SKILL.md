@@ -122,6 +122,9 @@ invitations. No command creates operation keys: give the user
 `account-and-settings/guides/how-to-create-and-use-an-operation-key`.
 No command connects, edits or removes cloud accounts: give the user `categorize/cloud-resources`.
 No command deletes telemetry events: give the user `account-and-settings/data-deletion`.
+Never ask the user to paste a database password or client secret into the chat. If a
+`tsuga external-datastore-connections create` or `update` body needs one, write the body with a
+placeholder, then print the command for the user to run.
 
 ## Administration
 
