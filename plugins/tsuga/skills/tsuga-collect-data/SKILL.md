@@ -24,7 +24,7 @@ Fetch pages with `tsuga docs get` at the paths below, and find others with `tsug
 
 SDK, Collector, both, signal choice, or missing data. When the path is still open (direct export, a Collector, an existing collector, a cloud integration), `data-collection/forward-to-tsuga/index` compares them; a custom sender of logs over HTTP follows `data-collection/guides/how-to-send-logs-through-the-api`. Missing-data diagnosis is read-only. Once it names the fault, the fix goes through the SDK or Collector section and the confirmation above. A conclusion drawn from source or config is a hypothesis. Tell the user what you saw. Ask whether it matches how the service is instrumented.
 
-Pages both SDK and Collector work need: `data-collection/forward-to-tsuga/configure-otlp-export` (endpoint, header, delta temporality), `data-collection/guides/how-to-add-resource-attributes`, `data-collection/guides/default-mapping-for-opentelemetry-formats` (where each field lands).
+Pages both SDK and Collector work need: `data-collection/forward-to-tsuga/configure-otlp-export` (endpoint, header, delta temporality, TLS versions), `data-collection/guides/how-to-add-resource-attributes`, `data-collection/guides/default-mapping-for-opentelemetry-formats` (where each field lands).
 
 Fetch `references/context/organization` when the team or environment the data must carry, the service it belongs to, or what already measures it is in doubt.
 
