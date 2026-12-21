@@ -26,8 +26,8 @@ and fixing assets belong to the sibling skills listed under Hand-offs.
 Before your first `tsuga` command, read the `tsuga-cli` skill.
 `tsuga alerts list` lists what is firing now (`alert/ongoing-alerts`).
 If the user gives an alert page link (`/alerts/monitors/<alertId>`), run `tsuga alerts list` and
-match its `alertId`. An operation key gets 403. If it does, or if no open alert matches, ask for the
-monitor id and run the sweep meanwhile.
+match its `alertId`. If the command fails or no open alert matches, ask for the monitor id and run
+the sweep meanwhile.
 
 ## Documentation grounding
 
