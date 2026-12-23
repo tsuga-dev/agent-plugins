@@ -29,6 +29,7 @@ The CLI names a resource in the plural and the verb second: `tsuga <resource-plu
 | `query-issues` / `get-issue` | `tsuga issues list` / `tsuga issues get <id>` |
 | `list-metrics` / `get-metric` | `tsuga metrics list` / `tsuga metrics get <name>` |
 | `query-monitors` / `get-monitor` | `tsuga monitors list` / `tsuga monitors get <id>` |
+| `query-synthetic-tests` / `get-synthetic-test` | `tsuga synthetic-tests list` / `tsuga synthetic-tests get <id>` |
 | `query-dashboards` / `get-dashboard` | `tsuga dashboards list` / `tsuga dashboards get <id>` |
 | `list-teams` / `get-team` | `tsuga teams list` / `tsuga teams get <id>` |
 | `query-services` / `get-service` | `tsuga services list` / `tsuga services get <id>` |
