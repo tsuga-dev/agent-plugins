@@ -63,6 +63,7 @@ When another skill sent you for a query, return the result, window and query to 
 - Drop field names that look like secrets (`password`, `token`, `api_key`, `secret`) from a query before you run it.
 - A record with `context.sensitive:true`: tell the user the record is sensitive, then quote, group or list no field values from that service's or trace's records. Describe them by service, level, timing and HTTP route only. Never quote values from a URL or query string. When you narrow the fields a search returns, keep `context.sensitive`, or the flag never reaches you.
 - Fetch at most 10 raw records. A listing is the newest N, never the whole set: take counts and time ranges from an aggregation or log patterns.
+- When you read records, select the fields that the question needs (`references/query/rules`, "Select fields"). Fetch whole records when you need the whole record.
 - Before you tell the user a finding, fetch `references/agents/evidence-and-safety`. It holds every other evidence and sampling rule.
 
 ## Output
